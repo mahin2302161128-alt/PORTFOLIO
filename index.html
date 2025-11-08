@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Masum Mahmud Mahin - Personal Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ------------------------- */
+        /* --- 1. Root Variables --- */
+        /* ------------------------- */
+        :root {
+            /* --- New "Official" Dark Theme Colors --- */
+            --primary-color: #64ffda;
+            /* Bright Mint/Cyan */
+            --secondary-color: #a7fffb;
+            /* Lighter Mint for hover */
+
+            /* Dark Navy/Slate background palette */
+            --bg-dark-1: #0a192f;
+            /* Darkest Navy */
+            --bg-dark-2: #112240;
+            /* Mid Navy */
+            --bg-dark-3: #172a45;
+            /* Lightest Navy */
+            --bg-dark-4: #0e203c;
+            /* Alt Navy */
+
+            --container-bg: #112240;
+            /* Container background */
+
+            /* Light text for contrast */
+            --text-primary: #ccd6f6;
+            /* Light Slate */
+            --text-secondary: #8892b0;
+            /* Medium Slate */
+
+            --border-color: #233554;
+            /* Border color */
+
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            /* Darker shadow */
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        /* ------------------------- */
+        /* --- 2. Global Styles ---- */
+        /* ------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            /* --- Updated Animated Gradient Background --- */
+            background: linear-gradient(270deg, var(--bg-dark-1), var(--bg-dark-2), var(--bg-dark-3), var(--bg-dark-4));
+            background-size: 400% 400%;
+            animation: gradientAnimation 20s ease infinite;
+            /* --- --- */
+            color: var(--text-primary);
+            /* Default text color is now light */
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Keyframe Animation for Gradient --- */
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* --- --- */
+
+
+        /* Reusable Container */
+        section {
+            min-height: 100vh;
+            padding: 120px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            /* Needed for z-index context */
+            z-index: 2;
+            /* Keep content above background animation */
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--text-primary);
+            /* Light text */
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            /* Make headings stand out */
+        }
+
+        /* Clean underline for section headings */
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            /* Lighter grey text */
+        }
+
+        /* --------------------------------- */
+        /* --- 2.5 Animated BG Shapes ------ */
+        /* --------------------------------- */
+        #bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            /* Behind content, above bg */
+            overflow: hidden;
+        }
+
+        #bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            bottom: -150px;
+            /* Start further off-screen */
+            background-color: rgba(100, 255, 218, 0.1);
+            /* Faint primary color */
+            border-radius: 50%;
+            animation: floatUp 25s infinite linear;
+        }
+
+        /* --- Updated animation delays to negative values --- */
+        #bg-animation span:nth-child(1) {
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            animation-duration: 35s;
+            animation-delay: -10s;
+            /* Start mid-animation */
+            border-radius: 20%;
+        }
+
+        #bg-animation span:nth-child(2) {
+            left: 20%;
+            width: 30px;
+            height: 30px;
+            animation-duration: 17s;
+            animation-delay: -5s;
+            /* Start mid-animation */
+        }
+
+        #bg-animation span:nth-child(3) {
+            left: 30%;
+            width: 50px;
+            height: 50px;
+            animation-duration: 28s;
+            animation-delay: -15s;
+            /* Start mid-animation */
+            border-radius: 0;
+        }
+
+        #bg-animation span:nth-child(4) {
+            left: 40%;
+            width: 20px;
+            height: 20px;
+            animation-duration: 22s;
+            animation-delay: -2s;
+            /* Start mid-animation */
+        }
+
+        #bg-animation span:nth-child(5) {
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            animation-duration: 40s;
+            animation-delay: -20s;
+            /* Start mid-animation */
+            border-radius: 10%;
+        }
+
+        #bg-animation span:nth-child(6) {
+            left: 65%;
+            width: 15px;
+            height: 15px;
+            animation-duration: 18s;
+            animation-delay: -8s;
+            /* Start mid-animation */
+        }
+
+        #bg-animation span:nth-child(7) {
+            left: 80%;
+            width: 100px;
+            height: 100px;
+            animation-duration: 30s;
+            animation-delay: -12s;
+            /* Start mid-animation */
+            border-radius: 30%;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(720deg);
+                /* Travel further */
+                opacity: 0;
+            }
+        }
+
+
+        /* ------------------------- */
+        /* --- 3. Navigation ------- */
+        /* ------------------------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 25, 47, 0.85);
+            /* Dark, slightly transparent bg */
+            backdrop-filter: blur(8px);
+            /* Frosted glass effect */
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s ease;
+        }
+
+        .navbar .logo {
+            font-size: 1.8rem;
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            /* Light text */
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            /* Light icon */
+            cursor: pointer;
+        }
+
+        /* ------------------------- */
+        /* --- 4. Home Section ----- */
+        /* ------------------------- */
+        #home {
+            text-align: center;
+            justify-content: center;
+        }
+
+        /* --- Home Profile Picture --- */
+        .home-profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 35px rgba(100, 255, 218, 0.3);
+            /* Subtle glow */
+            margin-bottom: 2rem;
+        }
+
+        /* --- Welcome Text --- */
+        .welcome-text {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+
+        .home-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            color: var(--text-primary);
+            /* Light text */
+        }
+
+        .home-content p {
+            font-size: 1.8rem;
+            font-family: var(--font-heading);
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            /* Lighter grey text */
+        }
+
+        /* Typewriter caret */
+        .typewriter-text {
+            color: var(--primary-color);
+            border-right: .1em solid var(--primary-color);
+            animation: blinkCaret 1s step-end infinite;
+        }
+
+        @keyframes blinkCaret {
+
+            from,
+            to {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: var(--primary-color);
+            }
+        }
+
+        /* ------------------------- */
+        /* --- 5. About Section ---- */
+        /* ------------------------- */
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .profile-pic-wrapper {
+            flex-basis: 300px;
+            flex-shrink: 0;
+        }
+
+        .profile-pic {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .about-content {
+            flex-basis: 60%;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* --- Updated About Me Text --- */
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            /* Explicitly set for contrast */
+        }
+
+        .about-content .about-intro {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: var(--bg-dark-1);
+            /* Dark text on light button */
+            box-shadow: 0 0 15px rgba(100, 255, 218, 0.5);
+            /* Add glow on hover */
+            transform: translateY(-5px);
+        }
+
+        /* ------------------------- */
+        /* --- 6. Education Section -- */
+        /* ------------------------- */
+        .timeline {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* The clean center line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        /* Timeline circles */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -11px;
+            background-color: var(--container-bg);
+            /* Dark circle bg */
+            border: 4px solid var(--primary-color);
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .timeline-item.left {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-item.right::after {
+            left: -11px;
+        }
+
+        /* Timeline content box */
+        .timeline-content {
+            padding: 20px 30px;
+            background: var(--container-bg);
+            /* Dark container bg */
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .timeline-content .icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+
+        .timeline-content p {
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        /* ------------------------- */
+        /* --- 7. Skills Section --- */
+        /* ------------------------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .skill-item {
+            background: var(--container-bg);
+            /* Dark container bg */
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.2);
+        }
+
+        .skill-item .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-item h3 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Description text for skills */
+        .skill-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #233554;
+            /* Darker bar bg */
+            border-radius: 10px;
+            overflow: hidden;
+            border: none;
+            margin-top: 1rem;
+            /* Add space above progress bar */
+        }
+
+        .progress {
+            height: 100%;
+            width: 0;
+            /* Animated by JS */
+            background: var(--primary-color);
+            border-radius: 10px;
+            transition: width 1.5s ease-out;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* ------------------------- */
+        /* --- 8. Contact Section -- */
+        /* ------------------------- */
+        .contact-container {
+            display: flex;
+            gap: 3rem;
+            width: 100%;
+            max-width: 1000px;
+            background: var(--container-bg);
+            /* Dark container bg */
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            /* Lighter grey text */
+        }
+
+        .contact-info p a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info p a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-info i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            width: 25px;
+            text-align: center;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-dark-1);
+            /* Darker bg for input */
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-primary);
+            /* Light text for typing */
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--text-secondary);
+            /* Light grey placeholder */
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.25);
+            background: var(--bg-dark-3);
+        }
+
+        .contact-form textarea {
+            resize: none;
+            height: 150px;
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            color: var(--bg-dark-1);
+            /* Dark text on light button */
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            align-self: flex-start;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(100, 255, 218, 0.5);
+        }
+
+        /* ------------------------- */
+        /* --- 9. Footer ----------- */
+        /* ------------------------- */
+        footer {
+            text-align: center;
+            padding: 2rem 8%;
+            background: var(--bg-dark-1);
+            /* Dark footer bg */
+            border-top: 1px solid var(--border-color);
+            z-index: 2;
+            position: relative;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+        }
+
+        /* ------------------------- */
+        /* --- 10. Scroll to Top --- */
+        /* ------------------------- */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: var(--primary-color);
+            color: var(--bg-dark-1);
+            /* Dark icon */
+            border-radius: 50%;
+            display: none;
+            /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            z-index: 999;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition: background 0.3s, opacity 0.3s, transform 0.3s;
+        }
+
+        #scrollTopBtn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* ------------------------- */
+        /* --- 11. Reveal Animation -- */
+        /* ------------------------- */
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .reveal.fade-up {
+            transform: translateY(50px);
+        }
+
+        .reveal.fade-left {
+            transform: translateX(-50px);
+        }
+
+        .reveal.fade-right {
+            transform: translateX(50px);
+        }
+
+        .reveal.zoom-in {
+            transform: scale(0.9);
+        }
+
+        /* Active state for reveal */
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) translateX(0) scale(1);
+        }
+
+        /* ------------------------- */
+        /* --- 12. Responsiveness -- */
+        /* ------------------------- */
+
+        @media (max-width: 992px) {
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 100px 5%;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-pic-wrapper {
+                flex-basis: auto;
+                margin-bottom: 2rem;
+            }
+
+            .profile-pic {
+                width: 250px;
+                height: 250px;
+            }
+
+            .about-content {
+                flex-basis: 100%;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .contact-container {
+                flex-direction: column;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .contact-info p {
+                justify-content: center;
+            }
+
+            .btn-primary {
+                align-self: center;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* Mobile Navigation */
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--container-bg);
+                /* Dark bg for mobile menu */
+                flex-direction: column;
+                align-items: center;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            }
+
+            .nav-links.active {
+                max-height: 500px;
+                /* Show menu */
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .home-content h1 {
+                font-size: 3rem;
+            }
+
+            .home-content p {
+                font-size: 1.3rem;
+            }
+
+            .home-profile-pic {
+                width: 150px;
+                height: 150px;
+            }
+
+            /* Mobile Timeline */
+            .timeline::after {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item.left,
+            .timeline-item.right {
+                left: 0;
+                text-align: left;
+            }
+
+            .timeline-item.left {
+                text-align: left;
+            }
+
+            .timeline-item.left::after,
+            .timeline-item.right::after {
+                left: 19px;
+                /* 30px (line) - 11px (half-width) */
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Shapes Background -->
+    <div id="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav class="navbar">
+    <a href="#home" class="logo">Mahin.</a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- ==== HOME SECTION UPDATED ==== -->
+    <section id="home">
+        <!-- Updated Profile Pic to use haven.jpg -->
+        <img src="haven.jpg" alt="MD Masum Mahmud Mahin" class="home-profile-pic reveal zoom-in"
+            onerror="this.src='https://placehold.co/180x180/64ffda/0a192f?text=MM'">
+
+        <div class="home-content reveal fade-up">
+            <p class="welcome-text">Welcome to my Portfolio</p>
+            <h1>MD Masum Mahmud Mahin</h1>
+            <p>I'm an <span class="typewriter-text" id="typewriter"></span></p>
+        </div>
+    </section>
+    <!-- ==== END OF HOME SECTION UPDATE ==== -->
+
+
+    <section id="about">
+        <h2 class="reveal fade-up">About Me</h2>
+        <div class="about-container">
+            <div class="profile-pic-wrapper reveal zoom-in">
+                <!-- NOTE: Make sure you have an image named "haven.jpg" in the same folder -->
+                <img src="haven.jpg" alt="MD Masum Mahmud Mahin" class="profile-pic"
+                    onerror="this.src='https://placehold.co/280x280/112240/ccd6f6?text=Profile+Pic'">
+            </div>
+            <!-- ==== UPDATED ABOUT ME CONTENT ==== -->
+            <div class="about-content reveal fade-right">
+                <h3>Passionate Student & English Scholar</h3>
+                <p class="about-intro">
+                    Hello! I'm MD Masum Mahmud Mahin, a dedicated student of English at Daffodil International
+                    University.
+                </p>
+                <p>
+                    ID: <strong>0242310002161128</strong><br>
+                    Section: <strong>58 A</strong> &nbsp;|&nbsp; Batch: <strong>231</strong><br>
+                    Department: <strong>Department of English</strong>
+                </p>
+                <p>
+                    I am focused on literary study, research, and effective written communication. I enjoy critical
+                    analysis, creative writing, and collaborative academic projects.
+                </p>
+                <ul class="social-links">
+                    <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                    <li><a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                </ul>
+            </div>
+            <!-- ==== END OF ABOUT ME CONTENT UPDATE ==== -->
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="reveal fade-up">My Education</h2>
+        <!-- ==== FIXED HTML TYPO HERE ==== -->
+        <div class="timeline">
+            <div class="timeline-item left reveal fade-left">
+                <div class="timeline-content">
+                    <div class="icon"><i class="fas fa-university"></i></div>
+                    <h3>Daffodil International University</h3>
+                    <h4>B.A. (Hons) in English</h4>
+                    <p>Department of English — Batch: 231. Currently studying core subjects such as Literary Theory,
+                        British & American Literature, and Linguistics.</p>
+                </div>
+            </div>
+            <div class="timeline-item right reveal fade-right">
+                <div class="timeline-content">
+                    <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Amin Model Town College</h3>
+                    <h4>HSC</h4>
+                    <p>Completed Higher Secondary Certificate. GPA: <strong>3.25</strong>. Focused on humanities and
+                        English studies.</p>
+                </div>
+            </div>
+            <div class="timeline-item left reveal fade-left">
+                <div class="timeline-content">
+                    <div class="icon"><i class="fas fa-school"></i></div>
+                    <h3>Adarsha High School (Ghughudia)</h3>
+                    <h4>SSC</h4>
+                    <p>Completed Secondary School Certificate. GPA: <strong>2.33</strong>. This is where my interest in
+                        language and literature began.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==== UPDATED SKILLS SECTION FOR ENGLISH STUDENT ==== -->
+    <section id="skills">
+        <h2 class="reveal fade-up">Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-item reveal zoom-in">
+                <div class="icon"><i class="fas fa-brain"></i></div>
+                <h3>Critical Analysis</h3>
+                <div class="progress-bar">
+                    <div class="progress" data-percent="90"></div>
+                </div>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.1s;">
+                <div class="icon"><i class="fas fa-book-open"></i></div>
+                <h3>Research & Citation</h3>
+                <div class="progress-bar">
+                    <div class="progress" data-percent="95"></div>
+                </div>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.2s;">
+                <div class="icon"><i class="fas fa-pen-nib"></i></div>
+                <h3>Creative & Expository Writing</h3>
+                <div class="progress-bar">
+                    <div class="progress" data-percent="90"></div>
+                </div>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.3s;">
+                <div class="icon"><i class="fas fa-comments"></i></div>
+                <h3>Public Speaking</h3>
+                <div class="progress-bar">
+                    <div class="progress" data-percent="85"></div>
+                </div>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.4s;">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <h3>Collaborative Projects</h3>
+                <div class="progress-bar">
+                    <div class="progress" data-percent="95"></div>
+                </div>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.5s;">
+                <div class="icon"><i class="fas fa-edit"></i></div>
+                <h3>Editing & Proofreading</h3>
+                <div class="progress-bar">
+                    <div class="progress" data-percent="80"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==== UPDATED TECHNICAL SKILLS SECTION FOR ENGLISH STUDENT ==== -->
+    <section id="tech-skills" style="padding-top: 60px;"> <!-- Reduced padding to separate from previous section -->
+        <h2 class="reveal fade-up">Areas of Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-item reveal zoom-in">
+                <div class="icon"><i class="fas fa-landmark"></i></div>
+                <h3>British Literature</h3>
+                <p>In-depth study of works from the Anglo-Saxon period to Modernism.</p>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.1s;">
+                <div class="icon"><i class="fas fa-flag-usa"></i></div>
+                <h3>American Literature</h3>
+                <p>Analysis of American literary movements, from Transcendentalism to Postmodernism.</p>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.2s;">
+                <div class="icon"><i class="fas fa-theater-masks"></i></div>
+                <h3>Shakespearean Studies</h3>
+                <p>Critical engagement with Shakespeare's tragedies, comedies, and sonnets.</p>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.3s;">
+                <div class="icon"><i class="fas fa-globe-americas"></i></div>
+                <h3>Postcolonial Literature</h3>
+                <p>Exploring themes of identity, culture, and power in postcolonial texts.</p>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.4s;">
+                <div class="icon"><i class="fas fa-language"></i></div>
+                <h3>Linguistics</h3>
+                <p>Understanding the structure, history, and evolution of the English language.</p>
+            </div>
+            <div class="skill-item reveal zoom-in" style="transition-delay: 0.5s;">
+                <div class="icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>Rhetoric & Composition</h3>
+                <p>Mastery of persuasive argumentation and effective writing pedagogy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="reveal fade-up">Get In Touch</h2>
+        <div class="contact-container reveal zoom-in">
+            <form action="#" class="contact-form">
+                <h3>Send me a message</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                    Have a question, an opportunity, or just want to connect? Feel free to send me a message!
+                </p>
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="input-group">
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+            <div class="contact-info">
+                <h3>Contact Info</h3>
+                <p>
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+8801628104070">+8801628104070</a>
+                </p>
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:mahin2302161128@diu.edu.bd">mahin2302161128@diu.edu.bd</a>
+                </p>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Dhaka, Bangladesh</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+    <p>&copy; 2025 MD Masum Mahmud Mahin. All Rights Reserved.</p>
+    </footer>
+
+    <a href="#home" id="scrollTopBtn" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // -------------------------
+            // 1. Mobile Nav Toggle
+            // -------------------------
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+
+            // -------------------------
+            // 2. Active Nav Link on Scroll
+            // -------------------------
+            // Adjusted to include new tech-skills section
+            const sections = document.querySelectorAll('section');
+            const navLi = document.querySelectorAll('.nav-links li a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLi.forEach(a => {
+                    a.classList.remove('active');
+                    let href = a.getAttribute('href');
+                    if (href == '#' + current) {
+                        a.classList.add('active');
+                    }
+                    // Special case for tech-skills, highlight "Skills"
+                    if (current === 'tech-skills' && href === '#skills') {
+                        a.classList.add('active');
+                    }
+                });
+            });
+
+            // -------------------------
+            // 3. Typewriter Effect
+            // -------------------------
+            const typewriterElement = document.getElementById('typewriter');
+            // Updated words for English student
+            const words = ["English Student", "Writer", "Researcher", "Critical Thinker"];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isErasing = false;
+            const typeSpeed = 150;
+            const eraseSpeed = 75;
+            const delay = 2000;
+
+            function type() {
+                const currentWord = words[wordIndex];
+
+                if (isErasing) {
+                    // Erasing characters
+                    typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                    if (charIndex === 0) {
+                        isErasing = false;
+                        wordIndex = (wordIndex + 1) % words.length;
+                        setTimeout(type, typeSpeed);
+                    } else {
+                        setTimeout(type, eraseSpeed);
+                    }
+                } else {
+                    // Typing characters
+                    typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                    if (charIndex === currentWord.length) {
+                        isErasing = true;
+                        setTimeout(type, delay);
+                    } else {
+                        setTimeout(type, typeSpeed);
+                    }
+                }
+            }
+            type(); // Start the effect
+
+            // -------------------------
+            // 4. Scroll to Top Button
+            // -------------------------
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollTopBtn.style.display = 'flex';
+                } else {
+                    scrollTopBtn.style.display = 'none';
+                }
+            });
+
+            // -------------------------
+            // 5. Scroll-based Animations (Reveal)
+            // -------------------------
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // -------------------------
+            // 6. Skill Bar Animation
+            // -------------------------
+            const skillsSection = document.querySelector('#skills');
+            const progressBars = document.querySelectorAll('.progress');
+
+            const skillObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        progressBars.forEach(bar => {
+                            const percent = bar.getAttribute('data-percent');
+                            bar.style.width = percent + '%';
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.5
+            });
+
+            skillObserver.observe(skillsSection);
+
+        });
+    </script>
+</body>
+
+</html>
